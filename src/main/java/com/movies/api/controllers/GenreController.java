@@ -1,6 +1,7 @@
 package com.movies.api.controllers;
 
 import com.movies.api.entities.Genre;
+import com.movies.api.exceptions.PaginationValidator;
 import com.movies.api.services.GenreService;
 
 import jakarta.validation.Valid;
@@ -28,11 +29,10 @@ public class GenreController {
     public Page<Genre> getAllGenres(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-
-        // Create Pageable object with default or provided values
         Pageable pageable = PageRequest.of(page, size);
+        Pageable validatedPageable = PaginationValidator.validate(pageable);
 
-        return genreService.getAllGenres(pageable);
+        return genreService.getAllGenres(validatedPageable);
     }
 
     // 2. Get a genre by ID

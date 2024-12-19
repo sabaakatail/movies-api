@@ -1,6 +1,7 @@
 package com.movies.api.controllers;
 
 import com.movies.api.entities.Actor;
+import com.movies.api.exceptions.PaginationValidator;
 import com.movies.api.services.ActorService;
 
 import jakarta.validation.Valid;
@@ -28,7 +29,8 @@ public class ActorController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         Pageable pageable = PageRequest.of(page, size);
-        return actorService.getAllActors(pageable);
+        Pageable validatedPageable = PaginationValidator.validate(pageable);
+        return actorService.getAllActors(validatedPageable);
 
     }
 
@@ -45,7 +47,8 @@ public class ActorController {
             @RequestParam(defaultValue = "10") int size,
             @RequestParam String name) {
         Pageable pageable = PageRequest.of(page, size);
-        return actorService.getActorsByName(name, pageable);
+        Pageable validatedPageable = PaginationValidator.validate(pageable);
+        return actorService.getActorsByName(name, validatedPageable);
     }
 
     // Create a new actor
